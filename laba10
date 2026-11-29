@@ -31,3 +31,12 @@ print(insert_interval([[1, 2], [3,4]],[5,6]))
 print(insert_interval([[1, 2]], [0,0]))
 print(insert_interval([[1, 2], [3,5],[6,7]],[2,6]))
 
+
+
+
+def reverse_words(s):
+    return " ".join(s.split()[::-1])
+print(reverse_words("hello world"))
+print(reverse_words(""))
+print(reverse_words("one"))
+print(reverse_words("a b c"))
