@@ -5,4 +5,22 @@ def peresekaet(x1,y1,x2,y2):
     return y1 >= x2 and y2 >= x1
 def insert_interval(intervals, new):
     if not proverka(new):
-        raise ValueError('Неверный новый интервал')
+        raise ValueError()
+    for i in intervals:
+        if not proverka(i):
+            raise ValueError()
+    resultat=[]
+    i=0
+    n=len(intervals)
+    while i<n and intervals [i][1]<new[0]:
+        resultat.append(list(intervals[i]))
+        i += 1
+    nw = list(new)
+    while i<n and peresekaet(intervals[i][0], intervals[i][1], nw[0], nw[1]):
+        nw[1]=max(nw[1], intervals[i][1])
+        i += 1
+    resultat.append(nw)
+    while i < n:
+        resultat.append(list(intervals[i]))
+        i += 1
+    return resultat
