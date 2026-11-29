@@ -1,0 +1,8 @@
+def proverka(interval):
+    x,y=interval
+    return x<=y
+def peresekaet(x1,y1,x2,y2):
+    return y1 >= x2 and y2 >= x1
+def insert_interval(intervals, new):
+    if not proverka(new):
+        raise ValueError('Неверный новый интервал')
