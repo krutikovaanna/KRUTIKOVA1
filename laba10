@@ -1,0 +1,42 @@
+def proverka(interval):
+    x,y=interval
+    return x<=y
+def peresekaet(x1,y1,x2,y2):
+    return y1 >= x2 and y2 >= x1
+def insert_interval(intervals, new):
+    if not proverka(new):
+        raise ValueError()
+    for i in intervals:
+        if not proverka(i):
+            raise ValueError()
+    resultat=[]
+    i=0
+    n=len(intervals)
+    while i<n and intervals [i][1]<new[0]:
+        resultat.append(list(intervals[i]))
+        i += 1
+    nw = list(new)
+    while i<n and peresekaet(intervals[i][0], intervals[i][1], nw[0], nw[1]):
+        nw[0]=min(nw[0], intervals[i][0])
+        nw[1]=max(nw[1], intervals[i][1])
+        i += 1
+    resultat.append(nw)
+    while i < n:
+        resultat.append(list(intervals[i]))
+        i += 1
+    return resultat
+print(insert_interval([[1, 3], [6,9]],[2,5]))
+print(insert_interval([],[4,8]))
+print(insert_interval([[1, 2], [3,4]],[5,6]))
+print(insert_interval([[1, 2]], [0,0]))
+print(insert_interval([[1, 2], [3,5],[6,7]],[2,6]))
+
+
+
+
+def reverse_words(s):
+    return " ".join(s.split()[::-1])
+print(reverse_words("hello world"))
+print(reverse_words(""))
+print(reverse_words("one"))
+print(reverse_words("a b c"))
