@@ -1,1 +1,33 @@
+def anagram_sort(s1, s2):
+    if len(s1) != len(s2):
+        return False
+    return sorted(s1) == sorted(s2)
 
+print(anagram_sort("hello", "world"))
+print(anagram_sort("ab", "ab"))
+
+
+
+
+
+
+
+def anagram_dict(s1, s2):
+    if len(s1) != len(s2):
+        return False
+    d = {}
+    for c in s1:
+        if c in d:
+            d[c] += 1
+        else:
+            d[c] = 1
+    for c in s2:
+        if c not in d:
+            return False
+        d[c] -= 1
+        if d[c] == 0:
+            del d[c]
+    return len(d) == 0
+
+print(anagram_dict("listen", "silent"))
+print(anagram_dict("hello", "world"))
